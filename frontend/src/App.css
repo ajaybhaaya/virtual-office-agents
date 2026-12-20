@@ -1,0 +1,212 @@
+:root {
+  --primary: #00f3ff;
+  --bg-dark: #0f172a;
+  --bg-panel: rgba(15, 23, 42, 0.85);
+  --text-light: #e2e8f0;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  background-color: #000;
+  color: var(--text-light);
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+.office-view {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.background-image {
+  width: 100%;
+  height: 100%;
+  background-image: url('/bg.jpg');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.workstation {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.agent-marker {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  transition: all 0.3s ease;
+}
+
+.workstation.active .agent-marker {
+  background: var(--primary);
+  border-color: #fff;
+  box-shadow: 0 0 20px var(--primary), 0 0 40px var(--primary);
+  animation: pulse 1.5s infinite;
+}
+
+.workstation.dimmed {
+  opacity: 0.3;
+}
+
+.agent-label {
+  margin-top: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 5px 10px;
+  border-radius: 4px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(4px);
+}
+
+.agent-label strong {
+  display: block;
+  color: #fff;
+  font-size: 14px;
+}
+
+.agent-label span {
+  font-size: 11px;
+  color: var(--primary);
+}
+
+.sidebar {
+  width: 450px;
+  background: var(--bg-panel);
+  backdrop-filter: blur(10px);
+  border-left: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.input-section h2 {
+  margin-top: 0;
+  color: #fff;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+textarea {
+  width: 100%;
+  height: 100px;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  padding: 10px;
+  border-radius: 4px;
+  box-sizing: border-box;
+  resize: none;
+  margin-bottom: 10px;
+  font-family: inherit;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: var(--primary);
+  color: #000;
+  border: none;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: #00d4ff;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+}
+
+button:disabled {
+  background: #475569;
+  cursor: not-allowed;
+}
+
+.terminal, .payload-viewer {
+  margin-top: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 4px;
+  background: rgba(0,0,0,0.6);
+  overflow: hidden;
+}
+
+.terminal-header {
+  background: #1e293b;
+  padding: 5px 10px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.terminal-logs {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  font-family: monospace;
+  font-size: 12px;
+  color: #a7f3d0;
+}
+
+.log-entry {
+  margin-bottom: 5px;
+}
+
+.payload-viewer pre {
+  margin: 0;
+  padding: 10px;
+  flex: 1;
+  overflow-y: auto;
+  font-family: monospace;
+  font-size: 11px;
+  color: #93c5fd;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 243, 255, 0.7); }
+  70% { transform: scale(1.2); box-shadow: 0 0 0 15px rgba(0, 243, 255, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 243, 255, 0); }
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.3);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.4);
+}
